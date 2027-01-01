@@ -28,7 +28,8 @@ def scan_text(text, path="<text>"):
                     "path": path,
                     "line": line_number,
                     "message": rule["message"],
-                    "excerpt": line.strip()[:240],
+                    # A single line may match several rules or contain adjacent secrets.
+                    "excerpt": "[redacted]" if any(r["id"] in {"PG003", "PG004"} and r["pattern"].search(line) for r in RULES) else line.strip()[:240],
                 })
     return findings
 
